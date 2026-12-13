@@ -11,6 +11,7 @@
 2. 打开日志页面后显示当前日志级别配置。
 3. 可选择 DEBUG、INFO、WARN、ERROR，点击“提交”保存日志级别，保存后自动刷新当前配置。
 4. 点击“刷新”可重新读取配置；查询或保存失败时，页面显示原因。处理期间禁用操作，避免重复提交。
+5. 系统管理员可在“当天日志”中用复选框勾选 `sys-seconddev.log`、`sys-seconddev-err.log`、`sys.log`、`sys-err.log` 中的一个或多个文件，点击“获取日志”下载。当天没有记录的日志会被跳过，只下载有内容的文件：只剩一个文件时返回 `.log`，多个时返回 ZIP；所选文件当天都没有记录时提示“日志文件内容为空”。
 
 生效范围：PC 端独立页面，需登录系统，并具备后端日志配置接口的访问权限。
 
@@ -30,11 +31,12 @@
 | --- | --- |
 | 左侧工具菜单 | `Menu` |
 | 日志级别选择框 | `Select` |
+| 日志文件复选框组 | `Checkbox` |
 | 提交和刷新按钮 | `Button` |
 | 配置行与操作区布局 | `Layout.Row`、`Layout.Col` |
 | 查询与提交加载提示 | `Spin` |
 
-业务状态由页面自身管理，控件及加载提示使用平台默认视觉样式；自定义样式仅负责页面尺寸、间距和左右区域布局。页面不额外显示“开发者工具”和“日志”标题栏，级别选择框标签为“修改日志级别”。
+页面标题为“开发者工具”，级别选择框标签为“修改日志级别”。业务状态由页面自身管理，自定义样式负责页面尺寸、间距和布局。
 
 ### 日志级别查询与修改
 
@@ -44,6 +46,7 @@
 | --- | --- | --- |
 | GET | `/api/secondev/dev-tools/log-level` | 读取当前日志级别配置 |
 | POST | `/api/secondev/dev-tools/log-level` | 保存选中的日志级别 |
+| GET | `/api/secondev/dev-tools/logs/download` | 使用重复的 `files` 查询参数提交文件名，下载当天日志 |
 
 POST 请求体示例：
 
@@ -59,7 +62,11 @@ POST 请求体示例：
 
 ### 后端依赖
 
-目标系统需部署 `DevToolsController` 及其依赖的 `ConfigFileService`。现有后端读取和更新 `weaver-secondev-service.properties` 中的 `logging.level.com.weaver.seconddev`；该页面展示和修改的是配置文件中的值，不用于查询各服务实例当前运行时的日志状态。
+目标系统需部署 `DevToolsController` 及其依赖的 `ConfigFileService`。页面展示 `weaver-secondev-service.properties` 配置文件中的 `logging.level.com.weaver.seconddev` 属性值。保存时会合并该属性的重复配置，并在写入完整后替换配置文件。服务重启后应用修改后的级别。
+
+下载接口由 `LogDownloadService` 提供。日志目录跟随服务的 JVM 参数 `log.path`（如已设置）。服务按服务器日期筛选活跃日志和同日滚动归档，合并当天记录和异常堆栈续行。有记录的日志只有一项时返回 `.log`，有多项时返回 ZIP。
+
+所选日志当天都没有记录时，接口返回 `200` 和 JSON 提示，例如 `{"message":"日志文件内容为空：sys.log"}`。日志文件缺失或下载接口未部署时，页面按 `404` 提示排查。部署时需同步更新 e-code 前端和二开服务 JAR。
 
 ## 二开说明
 

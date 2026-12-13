@@ -1,6 +1,7 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {Button, Layout, Select, Spin} from '@weapp/ui';
 import {getLogLevel, LOG_LEVELS, parseLogLevel, saveLogLevel} from '../utils/logApi';
+import LogDownload from './LogDownload';
 import {styles} from '../styles/layout';
 
 const OPTIONS = LOG_LEVELS.map(level => ({id: level, content: level}));
@@ -143,6 +144,7 @@ export default function LogPage() {
             </Spin>
             {hasError && <p role="alert" style={styles.error}>{error}</p>}
             {hasSuccess && <p role="status" style={styles.success}>{success}</p>}
+            <LogDownload />
         </section>
     );
 }

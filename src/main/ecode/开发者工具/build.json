@@ -8,6 +8,9 @@
   "systemFlag": "n",
   "debugFlag": "n",
   "codes": {
+    "README.md": {
+      "state": "n"
+    },
     "entry.js": {
       "state": "y"
     }

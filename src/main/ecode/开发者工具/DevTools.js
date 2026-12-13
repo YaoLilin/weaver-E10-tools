@@ -19,7 +19,7 @@ export default function DevTools() {
     return (
         <div ref={pageRef} className="appid-${appId} seconddev-ecode" style={{...styles.page, height}}>
             <header style={styles.header}>
-                <p style={styles.subtitle}>开发配置与调试工具</p>
+                <h1 style={styles.title}>开发者工具</h1>
             </header>
             <div style={styles.body}>
                 <aside aria-label="工具菜单" style={styles.sidebar}>

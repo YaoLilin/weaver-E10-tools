@@ -9,7 +9,7 @@ export const styles = {
         padding: '24px 32px', flexShrink: 0, background: 'var(--base-white, #fff)',
         borderBottom: '1px solid var(--border-color, #e5e5e5)',
     },
-    subtitle: {margin: '8px 0 0', color: 'var(--secondary-fc, #999)'},
+    title: {margin: 0, fontSize: 20},
     body: {display: 'flex', flex: 1, minHeight: 0},
     sidebar: {
         width: 208, flexShrink: 0, paddingTop: 20, overflowY: 'auto',
@@ -25,6 +25,8 @@ export const styles = {
     description: {margin: '12px 0 28px', color: 'var(--regular-fc, #666)', lineHeight: 1.7},
     formRow: {marginBottom: 24, minHeight: 36},
     actions: {paddingLeft: 156},
+    download: {marginTop: 28, paddingTop: 20, borderTop: '1px solid var(--border-color, #e5e5e5)'},
+    logFiles: {display: 'flex', flexWrap: 'wrap', gap: '12px 20px', marginBottom: 16},
     error: {color: 'var(--danger, #ff4d4f)', lineHeight: 1.7, margin: '20px 0 0'},
     success: {color: 'var(--success, #52c41a)', lineHeight: 1.7, margin: '20px 0 0'},
 };
